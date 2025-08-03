@@ -1,14 +1,14 @@
-import {
+import { supabase } from "@/config/supabase";
+import { Session } from "@supabase/supabase-js";
+import * as QueryParams from "expo-auth-session/build/QueryParams";
+import React, {
 	createContext,
 	PropsWithChildren,
 	useContext,
 	useEffect,
 	useState,
 } from "react";
-
-import { Session } from "@supabase/supabase-js";
-
-import { supabase } from "@/config/supabase";
+import { Alert } from "react-native";
 
 type AuthState = {
 	initialized: boolean;
@@ -28,6 +28,32 @@ export const AuthContext = createContext<AuthState>({
 
 export const useAuth = () => useContext(AuthContext);
 
+export const createSessionFromUrl = async (url: string) => {
+	const { params, errorCode } = QueryParams.getQueryParams(url);
+	if (errorCode) {
+		throw new Error(errorCode);
+	}
+
+	console.log("\n\n", { params });
+	const { access_token, refresh_token } = params;
+	if (!access_token) {
+		return;
+	}
+
+	const { data, error } = await supabase.auth.setSession({
+		access_token,
+		refresh_token,
+	});
+	console.log("\n\n", { data, error });
+	if (error) {
+		throw error;
+	}
+
+	console.log("🥳", data.session);
+
+	return data.session;
+};
+
 export function AuthProvider({ children }: PropsWithChildren) {
 	const [initialized, setInitialized] = useState(false);
 	const [session, setSession] = useState<Session | null>(null);
@@ -46,9 +72,13 @@ export function AuthProvider({ children }: PropsWithChildren) {
 		if (data.session) {
 			setSession(data.session);
 			console.log("User signed up:", data.user);
-		} else {
-			console.log("No user returned from sign up");
+			return;
 		}
+		if (data.user?.id) {
+			Alert.alert("Please check your email for a confirmation link.");
+			return;
+		}
+		console.log("No user returned from sign up");
 	};
 
 	const signIn = async (email: string, password: string) => {

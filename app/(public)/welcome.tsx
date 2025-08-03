@@ -1,17 +1,25 @@
+import * as Linking from "expo-linking";
+import { useRouter } from "expo-router";
 import React from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
 
 import { Image } from "@/components/image";
 import { SafeAreaView } from "@/components/safe-area-view";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { H1, Muted } from "@/components/ui/typography";
+import { createSessionFromUrl } from "@/context/supabase-provider";
 import { useColorScheme } from "@/lib/useColorScheme";
 
 export default function WelcomeScreen() {
+	const url = Linking.useLinkingURL();
 	const router = useRouter();
 	const { colorScheme } = useColorScheme();
+
+	if (url) {
+		createSessionFromUrl(url);
+	}
+
 	const appIcon =
 		colorScheme === "dark"
 			? require("@/assets/icon.png")

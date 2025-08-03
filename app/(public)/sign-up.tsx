@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, Alert, View } from "react-native";
 import * as z from "zod";
 
 import { SafeAreaView } from "@/components/safe-area-view";
@@ -55,6 +55,7 @@ export default function SignUp() {
 
 			form.reset();
 		} catch (error: Error | any) {
+			Alert.alert("Error", error.message);
 			console.error(error.message);
 		}
 	}
