@@ -1,8 +1,8 @@
 {
 	"expo": {
-		"name": "ExpoSupabaseStarter",
-		"slug": "ExpoSupabaseStarter",
-		"scheme": "expo-supabase-starter",
+		"name": "Pinega",
+		"slug": "Pinega",
+		"scheme": "pinega",
 		"version": "1.0.0",
 		"orientation": "portrait",
 		"icon": "./assets/icon.png",
@@ -28,12 +28,20 @@
 				"dark": "./assets/icon-dark.png",
 				"light": "./assets/icon.png"
 			},
-			"bundleIdentifier": "com.flemingvincent.ExpoSupabaseStarter"
+			"bundleIdentifier": "com.pinega.app"
 		},
 		"android": {
+			"package": "com.pinega.app",
 			"adaptiveIcon": {
 				"foregroundImage": "./assets/adaptive-icon.png"
 			},
+			"intentFilters": [
+				{
+					"action": "VIEW",
+					"data": [{ "scheme": "pinega" }],
+					"category": ["BROWSABLE", "DEFAULT"]
+				}
+			],
 			"splash": {
 				"image": "./assets/splash.png",
 				"resizeMode": "cover",
